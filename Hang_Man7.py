@@ -3,7 +3,7 @@ import random
 word_list = ['apple', 'banana', 'orange', 'lemon', 'grapes']
 secret = random.choice(word_list)
 
-# display holds revealed letters or '_' for hidden
+
 display = ["_"] * len(secret)
 
 max_lives = 6
@@ -11,11 +11,11 @@ lives = max_lives
 guessed = set()
 
 def render_human(display_list):
-    # human-friendly spaced string: "_ p p _ e"
+    
     return " ".join(display_list)
 
 def render_dot(display_list):
-    # compact dot-separated form using • for hidden: "• . p . p . •"
+   
     parts = [(ch if ch != "_" else "•") for ch in display_list]
     return " . ".join(parts)
 
@@ -30,7 +30,7 @@ while True:
         print("Enter a letter or word.")
         continue
 
-    # guess whole word
+    
     if len(guess) > 1:
         if guess == secret:
             print("🎉 Correct! The word was:", secret)
@@ -62,4 +62,5 @@ while True:
         break
     if lives <= 0:
         print("\n💀 Out of lives. The word was:", secret)
+
         break
